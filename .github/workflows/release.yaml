@@ -12,14 +12,14 @@ jobs:
     runs-on: "ubuntu-latest"
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
       - name: Build
         run: cargo build --verbose --release
       - name: Run tests
         run: cargo test --verbose --release -- --nocapture
       - name: Make Release Bundle
         run: chmod +x .github/workflows/bundle.sh && .github/workflows/bundle.sh
-      - uses: "marvinpinto/action-automatic-releases@latest"
+      - uses: "marvinpinto/action-automatic-releases@d68defdd11f9dcc7f52f35c1b7c236ee7513bcc1" # latest
         with: 
           repo_token: "${{ secrets.GITHUB_TOKEN }}"
           automatic_release_tag: "latest"
